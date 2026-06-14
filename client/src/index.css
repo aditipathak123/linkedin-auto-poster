@@ -1,0 +1,397 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --ink: #0b1020;
+  --muted: #64748b;
+  --panel: rgba(15, 23, 42, 0.78);
+  --line: rgba(148, 163, 184, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply min-h-screen text-slate-100 antialiased;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at 8% 8%, rgba(20, 184, 166, 0.18), transparent 28rem),
+    radial-gradient(circle at 92% 10%, rgba(124, 58, 237, 0.22), transparent 26rem),
+    radial-gradient(circle at 75% 88%, rgba(245, 158, 11, 0.12), transparent 26rem),
+    linear-gradient(180deg, #050816 0%, #0b1220 44%, #111827 100%);
+  overflow-x: hidden;
+}
+
+button {
+  @apply transition duration-200;
+}
+
+a {
+  @apply transition duration-200;
+}
+
+::selection {
+  background: rgba(20, 184, 166, 0.25);
+}
+
+.mesh-bg {
+  position: relative;
+  isolation: isolate;
+}
+
+.mesh-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(to bottom, black, transparent 75%);
+}
+
+.aurora {
+  position: absolute;
+  pointer-events: none;
+  inset: -12rem -10rem auto -10rem;
+  height: 34rem;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 18% 32%, rgba(20, 184, 166, 0.32), transparent 22rem),
+    radial-gradient(circle at 62% 18%, rgba(124, 58, 237, 0.25), transparent 24rem),
+    radial-gradient(circle at 84% 60%, rgba(245, 158, 11, 0.24), transparent 18rem),
+    radial-gradient(circle at 36% 74%, rgba(236, 72, 153, 0.12), transparent 18rem);
+  filter: blur(12px);
+  animation: auroraShift 14s ease-in-out infinite alternate;
+}
+
+.glass-panel {
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  background:
+    radial-gradient(circle at 12% 0%, rgba(20, 184, 166, 0.08), transparent 16rem),
+    linear-gradient(145deg, rgba(15, 23, 42, 0.9), rgba(30, 41, 59, 0.72));
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
+  backdrop-filter: blur(18px);
+}
+
+.dark-panel {
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background:
+    radial-gradient(circle at 12% 18%, rgba(20, 184, 166, 0.18), transparent 18rem),
+    radial-gradient(circle at 88% 18%, rgba(124, 58, 237, 0.18), transparent 18rem),
+    linear-gradient(145deg, rgba(10, 15, 30, 0.98), rgba(30, 41, 59, 0.94));
+  box-shadow: 0 30px 90px rgba(15, 23, 42, 0.28);
+}
+
+.text-slate-950,
+.text-slate-900,
+.text-slate-800 {
+  color: #f8fafc !important;
+}
+
+.text-slate-700,
+.text-slate-600 {
+  color: #e2e8f0 !important;
+}
+
+.text-slate-500,
+.text-slate-400 {
+  color: #cbd5e1 !important;
+}
+
+.text-slate-300 {
+  color: #e5eefb !important;
+}
+
+.text-xs,
+.text-sm {
+  text-shadow: 0 1px 10px rgba(15, 23, 42, 0.22);
+}
+
+.bg-white,
+.bg-white\/70,
+.bg-white\/80,
+.bg-white\/95 {
+  background-color: rgba(15, 23, 42, 0.72) !important;
+}
+
+.bg-slate-50,
+.bg-slate-100 {
+  background-color: rgba(30, 41, 59, 0.72) !important;
+}
+
+input,
+select,
+textarea {
+  color: #f8fafc !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #a8b6ca !important;
+}
+
+.glass-panel p,
+.glass-panel span,
+.glass-panel label {
+  color: #dbeafe;
+}
+
+.glass-panel .text-teal-700 {
+  color: #5eead4 !important;
+}
+
+.glass-panel .text-amber-800,
+.glass-panel .text-amber-700 {
+  color: #fde68a !important;
+}
+
+.glass-panel .text-emerald-700 {
+  color: #86efac !important;
+}
+
+.glass-panel .text-red-700 {
+  color: #fca5a5 !important;
+}
+
+.glass-panel .bg-slate-100,
+.glass-panel .bg-slate-50 {
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.readable-chip {
+  border: 1px solid rgba(94, 234, 212, 0.18);
+  background: rgba(15, 23, 42, 0.76);
+  color: #f8fafc;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.18);
+}
+
+.hover-lift {
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 60px rgba(20, 184, 166, 0.12);
+}
+
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: -30% auto -30% -40%;
+  width: 36%;
+  transform: rotate(18deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+  animation: shineSweep 4.8s ease-in-out infinite;
+}
+
+.float-slow {
+  animation: floatSlow 7s ease-in-out infinite;
+}
+
+.float-medium {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.fade-up {
+  animation: fadeUp 0.75s ease both;
+}
+
+.fade-up-delay-1 {
+  animation: fadeUp 0.75s 0.12s ease both;
+}
+
+.fade-up-delay-2 {
+  animation: fadeUp 0.75s 0.22s ease both;
+}
+
+.pulse-ring {
+  position: relative;
+}
+
+.pulse-ring::before {
+  content: "";
+  position: absolute;
+  inset: -0.55rem;
+  border-radius: 999px;
+  background: rgba(20, 184, 166, 0.18);
+  animation: pulseRing 2.6s ease-out infinite;
+}
+
+.gradient-border {
+  position: relative;
+}
+
+.gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(120deg, rgba(20, 184, 166, 0.75), rgba(59, 130, 246, 0.55), rgba(245, 158, 11, 0.55), rgba(20, 184, 166, 0.75));
+  background-size: 260% 260%;
+  animation: borderFlow 6s ease infinite;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.orbital {
+  animation: orbital 18s linear infinite;
+  transform-origin: center;
+}
+
+.soft-bounce {
+  animation: softBounce 3.8s ease-in-out infinite;
+}
+
+.typing-bars span {
+  display: inline-block;
+  height: 0.65rem;
+  border-radius: 999px;
+  background: currentColor;
+  animation: typingBars 1.2s ease-in-out infinite;
+}
+
+.typing-bars span:nth-child(1) {
+  width: 2.5rem;
+}
+
+.typing-bars span:nth-child(2) {
+  width: 4.5rem;
+  animation-delay: 0.13s;
+}
+
+.typing-bars span:nth-child(3) {
+  width: 3.25rem;
+  animation-delay: 0.26s;
+}
+
+.scan-line {
+  position: relative;
+  overflow: hidden;
+}
+
+.scan-line::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateY(-100%);
+  background: linear-gradient(180deg, transparent, rgba(20, 184, 166, 0.18), transparent);
+  animation: scanLine 4.5s ease-in-out infinite;
+}
+
+.stagger-card {
+  animation: fadeUp 0.72s ease both;
+}
+
+@keyframes auroraShift {
+  from {
+    transform: translate3d(-2rem, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(2rem, 1.5rem, 0) scale(1.05);
+  }
+}
+
+@keyframes shineSweep {
+  0%, 55% {
+    transform: translateX(0) rotate(18deg);
+  }
+  100% {
+    transform: translateX(360%) rotate(18deg);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    opacity: 0.8;
+    transform: scale(0.82);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+}
+
+@keyframes borderFlow {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes orbital {
+  from {
+    transform: rotate(0deg) translateX(4px) rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg) translateX(4px) rotate(-360deg);
+  }
+}
+
+@keyframes softBounce {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-8px) scale(1.02);
+  }
+}
+
+@keyframes typingBars {
+  0%, 100% {
+    opacity: 0.32;
+    transform: scaleX(0.75);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes scanLine {
+  0%, 42% {
+    transform: translateY(-100%);
+  }
+  70%, 100% {
+    transform: translateY(100%);
+  }
+}

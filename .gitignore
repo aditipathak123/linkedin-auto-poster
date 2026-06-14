@@ -1,0 +1,9 @@
+node_modules/
+.env
+uploads/
+dist/
+client/node_modules/
+server/node_modules/
+/client/dist/
+server/uploads/
+codex-api-scan.txt
